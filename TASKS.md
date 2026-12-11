@@ -27,6 +27,8 @@
 | 1 | 2026-12-11 | Implement MetricDeck features T-01..T-09, fix TS/build errors | completed | 0 | 0 |
 | 1 | 2026-12-11 | Write 75 Vitest tests (T-10); fix csv.ts export bug + date validation | completed | 0 | 0 |
 | 1 | 2026-12-11 | Fix oxlint rules-of-hooks errors (hooks after early returns) | completed | 0 | 0 |
+| 2 | 2026-12-11 | Implement 90-day demo data mode with clear/reset controls (db.test.ts, 9 new tests) | completed | 0 | 0 |
+| 2 | 2026-12-11 | Fix duplicate headers and theme cycling in Layout | completed | 0 | 0 |
 
 ## State Transitions
 
