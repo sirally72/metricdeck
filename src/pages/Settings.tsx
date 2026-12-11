@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react'
 import { useSettings } from '@/hooks/useSettings'
-import { initDemoData } from '@/services/db'
+import { clearDemoData, initDemoData } from '@/services/db'
 import { Button } from '@/components/Button'
 import { Select } from '@/components/Select'
 
@@ -119,17 +119,27 @@ export default function Settings() {
           {resetConfirm && (
             <div className="mt-4 p-4 bg-danger/10 border border-danger/20 rounded-lg">
               <p className="text-sm text-danger mb-3">
-                This will reload demo data. Your existing transaction data will not be deleted.
+                This will clear all demo transactions and reload fresh demo data. Your own transactions will not be deleted.
               </p>
               <div className="flex gap-3">
                 <Button variant="secondary" onClick={() => setResetConfirm(false)}>Cancel</Button>
                 <Button variant="danger" onClick={async () => {
+                  await clearDemoData()
                   await initDemoData()
                   setResetConfirm(false)
                 }}>Reset Demo Data</Button>
               </div>
             </div>
           )}
+          <div className="flex items-center justify-between pt-4 border-t border-border">
+            <div>
+              <p className="text-sm font-medium text-text">Clear demo data</p>
+              <p className="text-xs text-text-secondary">Remove all demo transactions. Your own transactions are kept.</p>
+            </div>
+            <Button variant="danger" onClick={async () => {
+              await clearDemoData()
+            }}>Clear Demo Data</Button>
+          </div>
         </div>
       </div>
 

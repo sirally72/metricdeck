@@ -18,7 +18,7 @@
 | T-11 | Run verification gates (build, test, lint, TS) | QA | completed | 1 | 0 | tsc -b clean, vite build clean, 75/75 tests, oxlint exit 0 |
 | T-12 | Security audit (secrets, dependencies, XSS) | Security | completed | 1 | 0 | reports/metricdeck-security-audit.md |
 | T-13 | Documentation (README, LICENSE, CONTRIBUTING, architecture) | Documentation | completed | 1 | 0 | README.md, LICENSE (MIT), CONTRIBUTING.md, ARCHITECTURE.md |
-| T-14 | Git init + meaningful commits | Engineer | pending | | | |
+| T-14 | Git init + meaningful commits | Engineer | completed | 1 | 0 | Root commit b59f7e7 on master |
 
 ## Execution Log
 

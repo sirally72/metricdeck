@@ -81,74 +81,79 @@ export async function saveSettings(settings: Settings): Promise<void> {
   await db.put(SETTINGS_STORE, settings)
 }
 
+export function generateDemoTransactions(): Transaction[] {
+  const now = new Date().toISOString()
+  let id = 1
+  const add = (date: string, description: string, amount: number, type: Transaction['type'], category: Transaction['category']) => {
+    const tx: Transaction = {
+      id: `demo-${id++}`,
+      date,
+      description,
+      amount,
+      type,
+      category,
+      createdAt: now,
+      updatedAt: now,
+    }
+    return tx
+  }
+
+  const transactions: Transaction[] = []
+
+  // September 2026 (partial month)
+  transactions.push(add('2026-09-15', 'Website redesign project', 1500, 'income', 'Freelance'))
+  transactions.push(add('2026-09-17', 'Figma subscription', 15, 'expense', 'Software'))
+  transactions.push(add('2026-09-18', 'SEO audit retainer', 2000, 'income', 'Consulting'))
+  transactions.push(add('2026-09-20', 'Google Ads campaign', 200, 'expense', 'Marketing'))
+  transactions.push(add('2026-09-22', 'Logo design project', 800, 'income', 'Freelance'))
+  transactions.push(add('2026-09-25', 'Office supplies', 65, 'expense', 'Supplies'))
+  transactions.push(add('2026-09-27', 'Digital template sales', 350, 'income', 'Sales'))
+  transactions.push(add('2026-09-29', 'Internet bill', 80, 'expense', 'Utilities'))
+
+  // October 2026
+  transactions.push(add('2026-10-02', 'Monthly salary', 4500, 'income', 'Salary'))
+  transactions.push(add('2026-10-05', 'Cloud hosting plan', 75, 'expense', 'Software'))
+  transactions.push(add('2026-10-07', 'E-commerce site build', 2200, 'income', 'Freelance'))
+  transactions.push(add('2026-10-10', 'Facebook Ads', 300, 'expense', 'Marketing'))
+  transactions.push(add('2026-10-12', 'Content strategy retainer', 1800, 'income', 'Consulting'))
+  transactions.push(add('2026-10-14', 'Client site visit travel', 250, 'expense', 'Travel'))
+  transactions.push(add('2026-10-16', 'Online course sales', 600, 'income', 'Sales'))
+  transactions.push(add('2026-10-18', 'Printer ink refill', 45, 'expense', 'Supplies'))
+  transactions.push(add('2026-10-21', 'Mobile app UI design', 1700, 'income', 'Freelance'))
+  transactions.push(add('2026-10-23', 'Domain renewal', 20, 'expense', 'Software'))
+  transactions.push(add('2026-10-26', 'Quarterly dividend', 280, 'income', 'Investment'))
+  transactions.push(add('2026-10-29', 'Phone bill', 90, 'expense', 'Utilities'))
+
+  // November 2026
+  transactions.push(add('2026-11-02', 'Monthly salary', 4500, 'income', 'Salary'))
+  transactions.push(add('2026-11-04', 'SaaS subscription', 49, 'expense', 'Software'))
+  transactions.push(add('2026-11-06', 'Brand identity project', 2500, 'income', 'Freelance'))
+  transactions.push(add('2026-11-08', 'Instagram Ads', 180, 'expense', 'Marketing'))
+  transactions.push(add('2026-11-11', 'Monthly consulting retainer', 2500, 'income', 'Consulting'))
+  transactions.push(add('2026-11-14', 'Industry conference ticket', 350, 'expense', 'Travel'))
+  transactions.push(add('2026-11-16', 'Digital product sales', 520, 'income', 'Sales'))
+  transactions.push(add('2026-11-19', 'Desk organizer', 55, 'expense', 'Supplies'))
+  transactions.push(add('2026-11-21', 'Landing page design', 1200, 'income', 'Freelance'))
+  transactions.push(add('2026-11-24', 'Cloud hosting', 29, 'expense', 'Software'))
+  transactions.push(add('2026-11-26', 'Quarterly dividend payment', 420, 'income', 'Investment'))
+  transactions.push(add('2026-11-28', 'Electricity bill', 110, 'expense', 'Utilities'))
+
+  // December 2026 (through the 11th)
+  transactions.push(add('2026-12-01', 'Monthly salary', 4500, 'income', 'Salary'))
+  transactions.push(add('2026-12-03', 'Adobe Creative Cloud', 55, 'expense', 'Software'))
+  transactions.push(add('2026-12-05', 'Holiday campaign design', 2000, 'income', 'Freelance'))
+  transactions.push(add('2026-12-08', 'Holiday ad spend', 400, 'expense', 'Marketing'))
+  transactions.push(add('2026-12-10', 'Year-end strategy review', 1500, 'income', 'Consulting'))
+
+  return transactions
+}
+
 export async function initDemoData(): Promise<void> {
   const db = await getDB()
   const settings = await getSettings()
   if (settings?.demoDataLoaded) return
 
-  const now = new Date().toISOString()
-  const demoTransactions: Transaction[] = [
-    {
-      id: 'demo-1',
-      date: '2026-11-25',
-      description: 'Freelance design project',
-      amount: 1200,
-      type: 'income',
-      category: 'Freelance',
-      createdAt: now,
-      updatedAt: now,
-    },
-    {
-      id: 'demo-2',
-      date: '2026-11-24',
-      description: 'Office supplies',
-      amount: 85.5,
-      type: 'expense',
-      category: 'Supplies',
-      createdAt: now,
-      updatedAt: now,
-    },
-    {
-      id: 'demo-3',
-      date: '2026-11-22',
-      description: 'Consulting retainer',
-      amount: 2500,
-      type: 'income',
-      category: 'Consulting',
-      createdAt: now,
-      updatedAt: now,
-    },
-    {
-      id: 'demo-4',
-      date: '2026-11-20',
-      description: 'Hosting subscription',
-      amount: 29,
-      type: 'expense',
-      category: 'Software',
-      createdAt: now,
-      updatedAt: now,
-    },
-    {
-      id: 'demo-5',
-      date: '2026-11-18',
-      description: 'Client workshop',
-      amount: 800,
-      type: 'income',
-      category: 'Consulting',
-      createdAt: now,
-      updatedAt: now,
-    },
-    {
-      id: 'demo-6',
-      date: '2026-11-15',
-      description: 'Marketing campaign',
-      amount: 350,
-      type: 'expense',
-      category: 'Marketing',
-      createdAt: now,
-      updatedAt: now,
-    },
-  ]
+  const demoTransactions = generateDemoTransactions()
 
   const tx = db.transaction(TRANSACTIONS_STORE, 'readwrite')
   for (const t of demoTransactions) {
@@ -165,6 +170,31 @@ export async function initDemoData(): Promise<void> {
       theme: 'system',
       currency: 'USD',
       demoDataLoaded: true,
+    })
+  }
+}
+
+export async function clearDemoData(): Promise<void> {
+  const db = await getDB()
+  const allTransactions = await db.getAllFromIndex(TRANSACTIONS_STORE, 'createdAt')
+  const demoTransactions = allTransactions.filter((t) => t.id.startsWith('demo-'))
+
+  const tx = db.transaction(TRANSACTIONS_STORE, 'readwrite')
+  for (const t of demoTransactions) {
+    await tx.store.delete(t.id)
+  }
+  await tx.done
+
+  const settings = await getSettings()
+  if (settings) {
+    settings.demoDataLoaded = false
+    await saveSettings(settings)
+  } else {
+    await saveSettings({
+      id: 'app-settings',
+      theme: 'system',
+      currency: 'USD',
+      demoDataLoaded: false,
     })
   }
 }
