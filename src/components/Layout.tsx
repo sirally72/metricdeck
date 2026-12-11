@@ -30,7 +30,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
           <div className="flex items-center gap-4">
             <button
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              onClick={() => setTheme(theme === 'system' ? 'light' : theme === 'light' ? 'dark' : 'system')}
               aria-label="Toggle theme"
               className="btn-secondary text-sm p-2"
             >
@@ -82,9 +82,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
             >
               ≡
             </button>
-            <h1 className="font-serif text-2xl font-bold text-text">{getPageTitle(location)}</h1>
             <button
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              onClick={() => setTheme(theme === 'system' ? 'light' : theme === 'light' ? 'dark' : 'system')}
               aria-label="Toggle theme"
               className="btn-secondary p-2"
             >
@@ -97,9 +96,4 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </div>
     </div>
   )
-}
-
-function getPageTitle(path: string): string {
-  const item = navItems.find((n) => path === n.path || path.startsWith(n.path + '/'))
-  return item ? item.label : 'MetricDeck'
 }
